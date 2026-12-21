@@ -1,0 +1,35 @@
+(version 1)
+
+# JLCPCB 2-Layer Standard Process + EarScope Design-Review Rules
+(rule "JLCPCB_Min_Track_Width"
+    (constraint track_width (min 0.2mm))
+)
+
+(rule "JLCPCB_Power_Track_Width"
+    (condition "A.NetClass == 'Power'")
+    (constraint track_width (min 0.5mm))
+)
+
+(rule "JLCPCB_Min_Clearance"
+    (constraint clearance (min 0.2mm))
+)
+
+(rule "EarScope_Copper_Edge_Clearance_20mil"
+    (constraint edge_clearance (min 0.5mm))
+)
+
+(rule "JLCPCB_Via_Size"
+    (constraint hole_size (min 0.3mm))
+    (constraint annular_width (min 0.15mm))
+)
+
+(rule "JLCPCB_Hole_Clearance"
+    (constraint hole_clearance (min 0.25mm))
+    (constraint hole_to_hole (min 0.25mm))
+)
+
+(rule "JLCPCB_Silkscreen_Text"
+    (condition "A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'")
+    (constraint text_height (min 0.8mm))
+    (constraint text_thickness (min 0.15mm))
+)
