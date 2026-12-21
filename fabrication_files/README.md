@@ -12,14 +12,14 @@ This folder contains the complete, verified **PCB Fabrication (Gerber RS-274X + 
 | :--- | :--- | :--- |
 | **[`EarScope_XIAO_RA4M1_Gerbers_JLCPCB.zip`](EarScope_XIAO_RA4M1_Gerbers_JLCPCB.zip)** | Ready-to-upload ZIP archive containing all 9 RS-274X (X2) Gerber layers, `PTH.drl`, `NPTH.drl`, and `.gbrjob` | **Step 1 — Add Gerber File** |
 | **[`EarScope_JLCPCB_BOM.csv`](EarScope_JLCPCB_BOM.csv)** | Turnkey SMT Bill of Materials (`21` lines / `38` populated `0805`/SMD components with exact `Cxxxxx` LCSC Part #s) | **Step 2 — Add BOM File** |
-| **[`EarScope_JLCPCB_CPL.csv`](EarScope_JLCPCB_CPL.csv)** | Component Placement List / Pick-and-Place (`38` parts in `mm`: `34` `T` Top parts + `4` `B` Bottom LED parts, `48.0 × 20.0 mm` frame) | **Step 2 — Add CPL File** |
+| **[`EarScope_JLCPCB_CPL.csv`](EarScope_JLCPCB_CPL.csv)** | Component Placement List / Pick-and-Place (`38` parts in `mm`: `34` `Top` parts + `4` `Bottom` LED parts, bottom-left `(0, 0)` origin aligned `0.0000 mm` with Gerbers/Drills `[0..48.0] × [0..20.0] mm`) | **Step 2 — Add CPL File** |
 | **[`EarScope_Master_BOM.csv`](EarScope_Master_BOM.csv)** | Full Engineering Master BOM (`22` BOM lines / `39` parts incl. `A1` `Seeed Studio XIAO RA4M1 102010551`; `R3` is `DNP`; `JP1` is bare PCB copper) | Engineering / Sourcing Reference |
 | **[`EarScope_AliExpress_BOM.csv`](EarScope_AliExpress_BOM.csv)** | DIY Hand-Soldering BOM (`22` orderable lines, all passives & LEDs unified on `0805`) with direct AliExpress search/order links | DIY / AliExpress Component Ordering |
 | **[`gerbers/`](gerbers/)** | Unpacked individual Gerber (`.gbr`), Excellon drill (`.drl`), and job (`.gbrjob`) files | Direct CAM / GitHub Inspection |
 
 ### Unpacked Layer Inventory (`gerbers/`)
-* `EarScope_XIAO_RA4M1-F_Cu.gbr` — Top Copper (`F.Cu`: `34` analog/power SMD footprints, `45°` analog/power routing, `JP1` solder jumper, `VREF` active guard trace, bare keepout under XIAO belly pads)
-* `EarScope_XIAO_RA4M1-B_Cu.gbr` — Bottom Copper (`B.Cu`: continuous `GND` shield plane + active-low `0805` status LED subcircuit `LED1`, `LED2`, `R16`, `R17` under XIAO + short local underpasses)
+* `EarScope_XIAO_RA4M1-F_Cu.gbr` — Top Copper (`F.Cu`: `34` analog/power SMD footprints, `100%` single-layer `45°` AC analog/power routing, coplanar `GND` return/guard straps, `JP1` solder jumper, bare keepout under XIAO belly pads)
+* `EarScope_XIAO_RA4M1-B_Cu.gbr` — Bottom Copper (`B.Cu`: continuous unbroken High-Speed `GND` return plane + active-low `0805` status LED subcircuit `LED1`, `LED2`, `R16`, `R17` under XIAO + single `1.60 mm` `90°` DC `/VREF` micro-underpass)
 * `EarScope_XIAO_RA4M1-F_Mask.gbr` / `EarScope_XIAO_RA4M1-B_Mask.gbr` — Top & Bottom Soldermask (all vias tented; `JP1` & `TP1–TP6` exposed; continuous soldermask insulation under XIAO RA4M1)
 * `EarScope_XIAO_RA4M1-F_Paste.gbr` / `EarScope_XIAO_RA4M1-B_Paste.gbr` — Top & Bottom Solder Paste Stencil (`JP1` excluded from `F.Paste` so it ships open by default; `B.Paste` has apertures for `LED1`, `LED2`, `R16`, `R17`)
 * `EarScope_XIAO_RA4M1-F_Silkscreen.gbr` / `EarScope_XIAO_RA4M1-B_Silkscreen.gbr` — Top & Bottom Silkscreen (`JP1` `OPEN / MIC`, `B.Silkscreen` polarity marks for `LED1` & `LED2`, `Rev 2.2`)
@@ -52,7 +52,7 @@ This folder contains the complete, verified **PCB Fabrication (Gerber RS-274X + 
 
 * **Soldering `A1` (`Seeed Studio XIAO RA4M1`, SKU `102010551`):**
   * `A1` is intentionally excluded from automated SMT assembly so you can seat a headerless XIAO RA4M1 module **flush (`0 mm` standoff)** onto the `14` extended castellated SMD pads (`2.0 × 1.6 mm`) on `F.Cu`, with its **USB-C port facing West** (overhanging the `X = 0.0 mm` left board edge by `2.0 mm`).
-  * The carrier PCB enforces a strict `F.Cu` and via keepout (`[0.95..16.90] × [4.00..16.10] mm`) covered by soldermask directly beneath the XIAO RA4M1's 16 exposed underside pads (`BAT+/BAT-`, SWD, CAN, etc.). Even the `3` North LED vias (`(9.18, 1.75)`, `(16.79, 1.75)`, `(19.45, 1.75)`) sit completely outside this keepout.
+  * The carrier PCB enforces a strict `F.Cu` and via keepout (`[0.95..16.90] × [4.00..16.10] mm`) covered by soldermask directly beneath the XIAO RA4M1's 16 exposed underside pads (`BAT+/BAT-`, SWD, CAN, etc.). Even the `3` North LED vias (`(9.18, 1.75)`, `(14.44, 1.75)`, `(16.98, 1.75)`) sit completely outside this keepout.
   * Tack one corner castellated pad first, verify flat alignment over all `14` pads, and drag-solder the remaining half-moon castellations with flux (`~1 minute` total).
 * **Driving the Active-Low Status LEDs (`LED1` & `LED2` on `B.Cu`):**
   * **`LED1` (Yellow-Green, `X = 14.0 mm, Y = 10.0 mm`):** Anode fed from XIAO Pin `12` (`+3V3_DIG`) via `R16 = 220 Ω`; cathode sunk by **`D7 / RX` (Pad `8`, `P301`)** at `~5.7 mA`.
