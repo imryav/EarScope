@@ -3,7 +3,7 @@
   (title_block
     (title "EarScope - In-Ear Heart Sound Monitor (5-45 Hz AFE + Seeed Studio XIAO RA4M1)")
     (date "2026-11-25")
-    (rev "2.3")
+    (rev "2.4")
     (company "EarScope Open Hardware")
     (comment 1 "USB 5 V -> RC LPF (1.58 kHz) -> 3.3 V LDO analog rail, VREF = 1.65 V")
   )

@@ -1,13 +1,13 @@
 # EarScope enclosure generator for Autodesk Fusion 360 (Python API).
-# Board data taken from hardware_pcb/EarScope_XIAO_RA4M1/EarScope_XIAO_RA4M1.kicad_pcb (Rev 2.3)
-#   Outline 50.0 x 22.0 mm, no mounting holes (0.5 mm copper-to-edge clearance)
-#   A1 XIAO RA4M1 centered at (10.04, 11.10), rot=180:
+# Board data taken from hardware_pcb/EarScope_XIAO_RA4M1/EarScope_XIAO_RA4M1.kicad_pcb (Rev 2.4)
+#   Outline 64.0 x 28.0 mm, no mounting holes (0.5 mm copper-to-edge clearance)
+#   A1 XIAO RA4M1 centered at (10.04, 14.00), rot=180:
 #     - XIAO PCB overhangs left PCB edge (x=0) by 0.50 mm (cleared by CLR_LEFT=0.80 mm)
-#     - USB-C overhangs left PCB edge (x=0) by 2.50 mm, centre y=11.10
-#     - BOOT button (K2): (19.25, 7.02) | RESET button (K1): (19.25, 15.15) [official Seeed CAD]
-#     - Onboard RGB LED (RGB1): (19.20, 11.10) [top lid light-pipe/window]
-#   J1 PJ-320A AUX: opening on right edge (x=50.0), centre y=9.80
-#   LED2 (9.00, 11.00) & LED1 (13.50, 11.00) on B.Cu (bottom side, facing Base floor)
+#     - USB-C overhangs left PCB edge (x=0) by 2.50 mm, centre y=14.00
+#     - BOOT button (K2): (19.25, 9.92) | RESET button (K1): (19.25, 18.05) [official Seeed CAD]
+#     - Onboard RGB LED (RGB1): (19.20, 14.00) [top lid light-pipe/window]
+#   J1 PJ-320A AUX: opening on right edge (x=64.0), centre y=12.00
+#   LED2 (9.00, 13.80) & LED1 (13.50, 13.80) on B.Cu (bottom side, facing Base floor)
 # KiCad Y points down; here Fusion Y = PCB_H - KiCad Y.
 # All values in mm. Edit, then re-run. Heights marked VERIFY should be
 # measured on the real parts with calipers.
@@ -15,7 +15,7 @@
 import adsk.core, adsk.fusion, traceback
 
 # ---------------- parameters (mm) ----------------
-PCB_W, PCB_H, PCB_T = 50.0, 22.0, 1.6
+PCB_W, PCB_H, PCB_T = 64.0, 28.0, 1.6
 CLR       = 0.4    # gap PCB edge <-> inner wall (top, bottom, right)
 CLR_LEFT  = 0.8    # extra left clearance for 0.50 mm XIAO PCB overhang past x=0
 WALL      = 2.0
@@ -28,23 +28,23 @@ LIP_H     = 2.0    # lid lip depth into base
 LIP_W     = 1.2    # lid lip thickness
 LIP_CLR   = 0.2    # lip <-> inner wall fit gap
 
-USB_Y_K   = 11.10          # KiCad Y of USB-C centre (A1 center Y)
+USB_Y_K   = 14.00          # KiCad Y of USB-C centre (A1 center Y)
 USB_W     = 9.6            # opening width  (receptacle 8.94 + tolerance)
 USB_HGT   = 4.4            # opening height (receptacle 3.26 + tolerance)
 USB_Z     = 1.9            # USB centre above PCB top (XIAO total 3.5 mm)  VERIFY
 
-AUX_Y_K   = 9.80           # KiCad Y of jack centre
+AUX_Y_K   = 12.00          # KiCad Y of jack centre
 AUX_D     = 7.0            # opening dia (PJ-320A nose D5.6 + print tolerance)
 AUX_Z     = 2.5            # jack centre above PCB top (PJ320 datasheet: body 6x5, nose D5.6)
 
-LEDS_K    = [(9.00, 11.00), (13.50, 11.00)]  # B.Cu 0805 LEDs (LED2, LED1) under XIAO
+LEDS_K    = [(9.00, 13.80), (13.50, 13.80)]  # B.Cu 0805 LEDs (LED2, LED1) under XIAO
 LED_D     = 2.0            # base-floor window / light-pipe dia
 
-# XIAO RA4M1 Top-side Buttons & Onboard RGB LED (from Seeed official CAD, rot=180 at A1=(10.04, 11.10))
-BOOT_BTN_K  = (19.25,  7.02)   # K2 BOOT tactile button -> lid access hole
-RESET_BTN_K = (19.25, 15.15)   # K1 RESET tactile button -> lid access hole
+# XIAO RA4M1 Top-side Buttons & Onboard RGB LED (from Seeed official CAD, rot=180 at A1=(10.04, 14.00))
+BOOT_BTN_K  = (19.25,  9.92)   # K2 BOOT tactile button -> lid access hole
+RESET_BTN_K = (19.25, 18.05)   # K1 RESET tactile button -> lid access hole
 BTN_HOLE_D  = 2.6              # pin/stylus/plunger access dia through lid
-XIAO_RGB_K  = (19.20, 11.10)   # Onboard WS2812 RGB LED -> lid light-pipe window
+XIAO_RGB_K  = (19.20, 14.00)   # Onboard WS2812 RGB LED -> lid light-pipe window
 XIAO_LED_D  = 2.0              # lid light-pipe / viewing hole dia
 
 STANDOFF_D     = 2.6
