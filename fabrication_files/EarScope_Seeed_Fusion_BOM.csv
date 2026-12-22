@@ -1,0 +1,22 @@
+Designator,MPN/Seeed SKU,Qty,Link
+A1,102010551,1,https://www.seeedstudio.com/Seeed-XIAO-RA4M1-p-5943.html
+"U1, U2",OPA2376AIDR,2,https://www.ti.com/product/OPA2376/part-details/OPA2376AIDR
+U3,MCP1700T-3302E/TT,1,https://www.lcsc.com/product-detail/C39051.html
+D1,"PESD3V3L1BA,115",1,https://www.lcsc.com/product-detail/C51450.html
+J1,PJ-320A,1,https://www.lcsc.com/product-detail/C2884926.html
+LED1,KT-0805YG,1,https://www.lcsc.com/product-detail/C2292.html
+LED2,KT-0805R,1,https://www.lcsc.com/product-detail/C2295.html
+"C1, C6, C7, C11, C12, C13",CC0805KRX7R9BB104,6,https://www.lcsc.com/product-detail/C49678.html
+C2,CL21C102JBCNNNC,1,https://www.lcsc.com/product-detail/C1791.html
+"C3, C4, C16",CL21B105KBFNNNE,3,https://www.lcsc.com/product-detail/C28323.html
+C5,CL21B224KBFNNNE,1,https://www.lcsc.com/product-detail/C5378.html
+"C8, C9, C10, C14, C15",CL21A106KAYNNNE,5,https://www.lcsc.com/product-detail/C15850.html
+R1,0805W8F1004T5E,1,https://www.lcsc.com/product-detail/C17514.html
+"R2, R16, R17",0805W8F2200T5E,3,https://www.lcsc.com/product-detail/C17557.html
+"R4, R5, R6",0805W8F1003T5E,3,https://www.lcsc.com/product-detail/C149504.html
+R7,0805W8F2262T5E,1,https://www.lcsc.com/product-detail/C12825.html
+R8,0805W8F4532T5E,1,https://www.lcsc.com/product-detail/C17701.html
+"R9, R10",0805W8F2492T5E,2,https://www.lcsc.com/product-detail/C17571.html
+"R11, R18",0805W8F1000T5E,2,https://www.lcsc.com/product-detail/C17408.html
+R12,0805W8F2201T5E,1,https://www.lcsc.com/product-detail/C17520.html
+"R13, R14, R15",0805W8F100JT5E,3,https://www.lcsc.com/product-detail/C17415.html
