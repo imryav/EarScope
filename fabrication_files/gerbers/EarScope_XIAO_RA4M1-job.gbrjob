@@ -5,17 +5,17 @@
       "Application": "Pcbnew",
       "Version": "10.0.9-10.0.9~ubuntu24.04.1"
     },
-    "CreationDate": "2026-12-22T09:00:28+00:00"
+    "CreationDate": "2026-12-22T09:27:37+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "EarScope_XIAO_RA4M1",
       "GUID": "45617253-636f-4706-955f-5849414f5f52",
-      "Revision": "3.0-Seeed"
+      "Revision": "3.1-Seeed"
     },
     "Size": {
-      "X": 78.1,
-      "Y": 36.1
+      "X": 84.1,
+      "Y": 46.1
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
